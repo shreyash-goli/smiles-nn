@@ -1,0 +1,34 @@
+# Core dependencies
+torch>=2.0.0
+torch-geometric>=2.3.0
+rdkit>=2023.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Experiment tracking
+wandb>=0.15.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Data processing
+tqdm>=4.65.0
+pyyaml>=6.0
+
+# Chemistry utilities
+# deepchem>=2.7.0  # Not needed - using RDKit instead
+
+# Optional: Web interface (for later deployment)
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+streamlit>=1.25.0
+
+# Development
+pytest>=7.3.0
+pytest-cov>=4.1.0
+black>=23.3.0
+flake8>=6.0.0
