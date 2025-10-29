@@ -117,7 +117,7 @@ training:
     mode: "min"
     factor: 0.5
     patience: 5
-    min_lr: 1e-6
+    min_lr: 0.000001  # 1e-6
 
   # Training loop
   batch_size: 64

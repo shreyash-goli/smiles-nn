@@ -92,6 +92,8 @@ class MoleculeGraphBuilder:
         for feat_type in self.node_feature_types:
             if feat_type in self.ATOM_FEATURES:
                 dim += len(self.ATOM_FEATURES[feat_type])
+            elif feat_type == 'total_num_hs':
+                dim += len(self.ATOM_FEATURES['num_hs'])  # Uses num_hs encoding
             elif feat_type in ['is_aromatic', 'in_ring']:
                 dim += 1  # Boolean features
 
@@ -267,14 +269,20 @@ class MoleculeGraphBuilder:
                 edge_features.append(bond_feat)
                 edge_features.append(bond_feat)  # Same features for both directions
 
-            edge_index = torch.tensor(edge_indices, dtype=torch.long).t().contiguous()
+            # Handle edge_index - empty if no bonds
+            if len(edge_indices) > 0:
+                edge_index = torch.tensor(edge_indices, dtype=torch.long).t().contiguous()
+            else:
+                edge_index = torch.empty((2, 0), dtype=torch.long)
 
-            # Create Data object
+            # Create Data object - always include edge_attr for consistent batching
             if self.use_edge_features and len(edge_features) > 0:
                 edge_attr = torch.tensor(np.array(edge_features), dtype=torch.float)
-                data = Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
             else:
-                data = Data(x=x, edge_index=edge_index)
+                # Empty edge_attr with correct shape
+                edge_attr = torch.empty((0, self.edge_feature_dim), dtype=torch.float)
+
+            data = Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
 
             # Add SMILES as attribute
             data.smiles = smiles
