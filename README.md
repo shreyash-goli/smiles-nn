@@ -17,18 +17,20 @@ This project uses 5 MoleculeNet datasets:
 ```
 sMLles/
 ├── smiles_gcn/           # Main package
-│   ├── models/           # Model architectures
+│   ├── models/           # Model architectures (CNN, GCN, fusion, prediction heads)
 │   ├── data/             # Data loading and preprocessing
-│   ├── training/         # Training pipeline
-│   ├── inference/        # Inference and prediction
-│   └── utils/            # Utility functions
-├── tests/                # Unit tests
-├── notebooks/            # Jupyter notebooks for analysis
+│   ├── training/         # Training pipeline (trainer, losses, metrics)
+│   └── utils/            # Utility functions (config, visualization, chemistry)
+├── data/                 # MoleculeNet datasets (BBBP, Lipophilicity, SAMPL, ESOL, Tox21)
 ├── configs/              # Configuration files
-├── scripts/              # Training/evaluation scripts
-├── checkpoints/          # Saved models
-└── figures/              # Generated plots
-
+├── scripts/              # Training scripts
+│   ├── train.py          # Main training script
+│   └── test_data_loading.py  # Data loading validation
+├── sMLles_training/      # Training outputs
+│   ├── checkpoints/      # Saved model checkpoints
+│   └── results/          # Training curves and metrics
+├── train_on_colab.ipynb  # Colab notebook for training
+└── requirements.txt      # Python dependencies
 ```
 
 ## Installation
@@ -53,25 +55,23 @@ pip install -r requirements.txt
 
 ## Quick Start
 
-```python
-from smiles_gcn.data import DataLoader
-from smiles_gcn.models import DualStreamModel
-from smiles_gcn.training import Trainer
+### Training
 
-# Load data
-data_loader = DataLoader()
-train_data, val_data, test_data = data_loader.load_all_datasets()
+```bash
+# Train on local machine (requires GPU or Apple Silicon)
+python scripts/train.py --config configs/default_config.yaml
 
-# Create model
-model = DualStreamModel(config)
-
-# Train
-trainer = Trainer(model, train_data, val_data)
-trainer.fit()
-
-# Evaluate
-results = trainer.evaluate(test_data)
+# Or use the Colab notebook for cloud GPU training
+# Open train_on_colab.ipynb in Google Colab
 ```
+
+The training script automatically:
+- Loads and preprocesses all 5 MoleculeNet datasets
+- Validates SMILES and builds molecular graphs
+- Trains the dual-stream model with multi-task learning
+- Evaluates on validation set after each epoch
+- Saves best model checkpoint based on validation performance
+- Generates training curves and metrics visualizations
 
 ## Model Architecture
 
@@ -92,18 +92,3 @@ python scripts/train.py --config configs/default_config.yaml
 ```bash
 python scripts/evaluate.py --checkpoint checkpoints/best_model.pt
 ```
-
-## Results
-
-Results will be updated after training completion.
-
-## Citation
-
-If you use this code, please cite:
-```
-[To be added]
-```
-
-## License
-
-MIT License

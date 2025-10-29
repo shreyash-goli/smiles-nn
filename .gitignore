@@ -44,6 +44,11 @@ checkpoints/
 *.pth
 *.ckpt
 
+# Training results and artifacts
+sMLles_training/
+results/
+*.zip
+
 # Data (keep structure but not large files)
 *.csv.gz
 # Uncomment if you want to ignore all CSVs
